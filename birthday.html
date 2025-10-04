@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday 🎂</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      background: #ffe4f0;
+      overflow-x: hidden;
+    }
+
+    .page {
+      display: none;
+      height: 100vh;
+      width: 100%;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .active {
+      display: block;
+    }
+
+    h1, h2 {
+      color: #ff3399;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px pink; }
+      to { text-shadow: 0 0 25px deeppink; }
+    }
+
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 20px;
+      background: #ff3399;
+      color: white;
+      font-size: 1rem;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: deeppink;
+    }
+
+    .back-btn {
+      background: #aaa;
+      margin-top: 10px;
+    }
+
+    .back-btn:hover {
+      background: #888;
+    }
+
+    /* Page 2 - Photos & Cake */
+    .cake {
+      width: 150px;
+      margin: 20px auto;
+      animation: bounce 1s infinite alternate;
+    }
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-15px); }
+    }
+
+    .corner-img {
+      width: 250px;
+      position: absolute;
+      border-radius: 10px;
+    }
+    .top-left { top: 100px; left: 10px; }
+    .top-right { top: 10px; right: 10px; }
+    .bottom-left { bottom: 10px; left: 10px; }
+    .bottom-right { bottom: 10px; right: 10px; }
+
+    /* Page 4 - Letter & Frame */
+    .frame-photo {
+      width: 250px;
+      height: auto;
+      border: 10px solid #ff66b2;
+      border-radius: 20px;
+      padding: 5px;
+      background: white;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      margin: 20px auto;
+      display: block;
+    }
+
+    .quote {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      color: #444;
+      line-height: 1.6;
+      max-width: 90%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Final Page */
+    .final {
+      font-size: 1.3rem;
+      color: #ff0066;
+      font-family: 'Georgia', serif;
+      line-height: 1.8;
+      max-width: 90%;
+      margin: 50px auto;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Page 1: Intro -->
+  <div class="page active" id="page1">
+    <h1>🎉 Happy Birthday to a Special Girl Siddhi 🎉</h1>
+    <img src="photo9.webp" style="width:300px; border-radius:20px; margin:20px auto; display:block;">
+    <p>Wishing you endless joy and love on your special day 💖</p>
+    <button onclick="goToPage('page2choice')">Next ➡️</button>
+  </div>
+
+  <!-- Page 2: Choice Page -->
+  <div class="page" id="page2choice">
+    <h2>🎉 Choose Your Birthday Surprise 🎉</h2>
+    <p>Which wish would you like to see?</p>
+    <button onclick="goToPage('page3')">🎂 Photos</button><br><br>
+    <button onclick="goToPage('page4')">💌 Letter & Frame</button><br><br>
+    <button class="back-btn" onclick="goToPage('page1')">⬅️ Back</button>
+  </div>
+
+  <!-- Page 3: Photos & Cake -->
+  <div class="page" id="page3">
+    <img src="photo1.jpeg" class="corner-img top-left">
+    <img src="photo2.jpeg" class="corner-img top-right">
+    <img src="photo3.jpeg" class="corner-img bottom-left">
+    <img src="photo4.jpeg" class="corner-img bottom-right">
+    <img src="https://cdn-icons-png.flaticon.com/512/1995/1995574.png" class="cake">
+    <p>🎂 Here’s a cake just for you 🎂</p>
+    <button onclick="goToPage('page5')">Next ➡️</button><br>
+    <button class="back-btn" onclick="goToPage('page2choice')">⬅️ Back</button>
+  </div>
+
+  <!-- Page 4: Letter & Frame -->
+  <div class="page" id="page4">
+    <img src="shopping.webp" class="frame-photo">
+    <p class="quote">
+      Happy Birthday, Siddhi 💖 
+      </p>Every moment with you is a page in a story I never want to end. </p>
+     <p> May this year bring you dreams fulfilled, love that never fades, </p>
+      and countless reasons to smile. 🌸
+    </p>
+    <button onclick="goToPage('page5')">Next ➡️</button><br>
+    <button class="back-btn" onclick="goToPage('page2choice')">⬅️ Back</button>
+  </div>
+
+  <!-- Page 5: Final Page -->
+  <div class="page" id="page5">
+    <p class="final">
+      💖 Every memory with you is a treasure. <br><br>
+      May your birthday be as special as you are! 💖 <br><br>
+      🎊 Lots of Love & Blessings 🎊
+    </p>
+    <button class="back-btn" onclick="goToPage('page2choice')">⬅️ Back</button>
+  </div>
+
+  <script>
+    function goToPage(pageId) {
+      // Hide all pages
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      // Show selected page
+      document.getElementById(pageId).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
